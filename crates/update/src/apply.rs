@@ -492,6 +492,12 @@ mod tests {
     use std::path::PathBuf;
     use tempfile::tempdir;
 
+    // Tests below mutate the process-global APPIMAGE env var; serialize them
+    // via the crate-wide test_support env lock (shared with flavor/download/lib
+    // tests) so parallel test threads cannot clobber each other's APPIMAGE value
+    // (observed flake on Linux CI: requires_env saw Ok(()) because the swap
+    // test had set APPIMAGE concurrently).
+
     #[test]
     fn normalize_hoists_single_wrapper_dir() {
         let root = tempdir().unwrap();
@@ -582,6 +588,7 @@ mod tests {
     #[test]
     #[cfg(unix)]
     fn appimage_swap_replaces_target_and_leaves_bak() {
+        let _lock = crate::test_support::env::lock();
         let root = tempdir().unwrap();
         let work = root.path().join("work");
         let appimage = root.path().join("Photonix.AppImage");
@@ -607,6 +614,7 @@ mod tests {
 
     #[test]
     fn relaunch_path_uses_appimage_env() {
+        let _lock = crate::test_support::env::lock();
         std::env::set_var("APPIMAGE", "/tmp/Photonix.AppImage");
         let path = crate::paths::relaunch_binary_path(InstallFlavor::AppImage).unwrap();
         assert_eq!(path, PathBuf::from("/tmp/Photonix.AppImage"));
@@ -616,6 +624,7 @@ mod tests {
     #[test]
     #[cfg(unix)]
     fn appimage_swap_requires_appimage_env() {
+        let _lock = crate::test_support::env::lock();
         std::env::remove_var("APPIMAGE");
         let root = tempdir().unwrap();
         let work = root.path().join("work");
