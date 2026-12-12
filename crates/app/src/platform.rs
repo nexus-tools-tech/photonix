@@ -119,11 +119,20 @@ pub fn set_window_always_on_top(window: &gpui::Window, on_top: bool) {
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
-        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        use raw_window_handle::{HasDisplayHandle, HasWindowHandle, RawDisplayHandle, RawWindowHandle};
         if let Ok(handle) = HasWindowHandle::window_handle(window) {
-            match handle.as_raw() {
-                RawWindowHandle::Xlib(xlib) => {
-                    set_x11_above(xlib.display.as_ptr(), xlib.window.get(), on_top);
+            // raw-window-handle 0.6: XlibWindowHandle carries only the XID
+            // (`window: c_ulong`); the Display connection lives on the separate
+            // RawDisplayHandle::Xlib. XID is 32-bit, hence the `as u32` cast.
+            let display_ptr = HasDisplayHandle::display_handle(window)
+                .ok()
+                .and_then(|dh| match dh.as_raw() {
+                    RawDisplayHandle::Xlib(xlib_display) => xlib_display.display.map(|d| d.as_ptr()),
+                    _ => None,
+                });
+            match (handle.as_raw(), display_ptr) {
+                (RawWindowHandle::Xlib(xlib), Some(display)) => {
+                    set_x11_above(display, xlib.window as u32, on_top);
                 }
                 _ => {
                     let flag = if on_top { "add" } else { "remove" };

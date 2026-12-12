@@ -5626,6 +5626,7 @@ dependencies = [
  "criterion 0.5.1",
  "gpui",
  "image",
+ "libc",
  "lru",
  "notify",
  "objc",
