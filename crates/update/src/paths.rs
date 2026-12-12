@@ -247,6 +247,8 @@ pub fn helper_binary_name() -> &'static str {
 mod tests {
     use super::*;
 
+    // resolve_helper_spawn_path is Windows-only (non-Windows builds bail by design).
+    #[cfg(windows)]
     #[test]
     fn resolve_helper_always_uses_helper_run_copy() {
         let root = tempfile::tempdir().unwrap();
@@ -267,6 +269,7 @@ mod tests {
         assert_eq!(std::fs::read(&path).unwrap(), b"staged");
     }
 
+    #[cfg(windows)]
     #[test]
     fn resolve_helper_run_copy_outside_install_when_only_live_helper() {
         let root = tempfile::tempdir().unwrap();
@@ -283,6 +286,7 @@ mod tests {
         assert_eq!(std::fs::read(&path).unwrap(), b"live");
     }
 
+    #[cfg(windows)]
     #[test]
     fn resolve_helper_run_replaces_stale_copy() {
         let root = tempfile::tempdir().unwrap();
@@ -331,7 +335,7 @@ mod tests {
         let app = root.path().join("app");
         std::fs::create_dir_all(&app).unwrap();
         std::fs::write(app.join("photonix.exe"), b"x").unwrap();
-        std::fs::write(app.join("photonix-update-helper.exe"), b"h").unwrap();
+        std::fs::write(app.join(helper_binary_name()), b"h").unwrap();
         assert_eq!(kvp_dir_for_app(&app), app.join("data"));
         assert_eq!(log_dir_for_app(&app), app.join("data").join("logs"));
     }
