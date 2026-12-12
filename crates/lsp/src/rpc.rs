@@ -1090,11 +1090,19 @@ mod tests {
 
     #[test]
     fn uri_to_path_windows_drive_letter() {
+        // On Windows the drive-letter URI resolves to a native D:\ path; on
+        // Unix the same URI is a plain absolute path (/D:/...) via Url::to_file_path.
         let path = uri_to_path("file:///D:/Workspace/foo.rs").unwrap();
+        #[cfg(windows)]
         assert_eq!(path, PathBuf::from(r"D:\Workspace\foo.rs"));
+        #[cfg(not(windows))]
+        assert_eq!(path, PathBuf::from("/D:/Workspace/foo.rs"));
 
         let path2 = uri_to_path("file:///c%3A/tmp/space%20file.rs").unwrap();
+        #[cfg(windows)]
         assert_eq!(path2, PathBuf::from(r"c:\tmp\space file.rs"));
+        #[cfg(not(windows))]
+        assert_eq!(path2, PathBuf::from("/c:/tmp/space file.rs"));
     }
 
     #[test]
@@ -1112,7 +1120,10 @@ mod tests {
         }]);
         let locs = extract_locations(&v);
         assert_eq!(locs.len(), 1);
+        #[cfg(windows)]
         assert_eq!(locs[0].path, PathBuf::from(r"D:\Workspace\src\lib.rs"));
+        #[cfg(not(windows))]
+        assert_eq!(locs[0].path, PathBuf::from("/D:/Workspace/src/lib.rs"));
         assert_eq!(locs[0].line, 10);
         assert_eq!(locs[0].character, 7);
     }
