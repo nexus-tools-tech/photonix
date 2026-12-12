@@ -55,7 +55,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev libssl-dev pkg-config xvfb python3
+          sudo apt-get install -y libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev libssl-dev libx11-dev pkg-config xvfb python3
       - name: Check i18n parity & used keys
         if: runner.os == 'Linux'
         run: python3 scripts/collect-used-i18n-keys.py --check
