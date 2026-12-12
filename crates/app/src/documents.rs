@@ -664,6 +664,10 @@ mod tests {
             std::path::Path::new("D:/Workspace/project/file.md"),
             std::path::Path::new("D:\\Workspace\\project\\file.md"),
         ));
+        // Verbatim-prefix stripping + case-insensitive drive comparison are
+        // Windows-only semantics (case-folding is cfg(windows) in
+        // normalize_path_for_compare; on Unix D:/... is a distinct path).
+        #[cfg(windows)]
         assert!(paths_refer_to_same_file(
             std::path::Path::new(r"\\?\D:\Workspace\project\file.md"),
             std::path::Path::new("d:/workspace/project/file.md"),
