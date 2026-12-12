@@ -1,0 +1,19 @@
+[package]
+name = "photonix-lsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["lsp"]
+lsp = []
+
+[dependencies]
+anyhow.workspace = true
+photonix-core.workspace = true
+ropey.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url = "2.5"

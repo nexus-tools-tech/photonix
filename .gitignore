@@ -1,0 +1,87 @@
+# =============================================================================
+# Photonix — Git ignore rules
+# =============================================================================
+
+# --- Rust / Cargo -----------------------------------------------------------
+/target/
+**/*.rs.bk
+*.pdb
+
+# Keep Cargo.lock for this application workspace (do not ignore).
+
+# --- Build & packaging outputs ----------------------------------------------
+/dist/
+.photonix-update/
+*.exe
+*.msi
+*.zip
+*.tar.gz
+*.AppImage
+*.dmg
+
+# --- Secrets & local config -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+data/
+nexustools-auth.bin
+signing/
+
+# Workspace runtime state (keep shipped skills templates under .photonix/skills/)
+.photonix/session.json
+.photonix/workspace.toml
+.photonix/task.toml
+.photonix/agent-session.json
+.photonix/trash/
+.photonix/glossary.toml
+
+# --- Logs & diagnostics -----------------------------------------------------
+*.log
+bench-*.txt
+
+# --- Test / coverage --------------------------------------------------------
+/coverage/
+*.profraw
+*.profdata
+tarpaulin-report.html
+lcov.info
+
+# --- IDE / editors ----------------------------------------------------------
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.swp
+*.swo
+*~
+
+# Cursor local state (keep shared rules if present)
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
+# --- OS files ---------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Misc -------------------------------------------------------------------
+.cache/
+__pycache__/
+*.pyc
+*.tmp
+*.temp
+*.orig
+
+third-party-code/

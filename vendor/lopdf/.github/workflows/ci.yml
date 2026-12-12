@@ -1,0 +1,114 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+        branches: [main]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        continue-on-error: ${{ matrix.continue-on-error || false }}
+
+        strategy:
+            matrix:
+                name:
+                    - stable
+                    - beta
+                    - nightly
+                    - "feat: no default features"
+                    - "feat: all features"
+
+                include:
+                    - name: beta
+                      rust: beta
+                    - name: nightly
+                      rust: nightly
+                      continue-on-error: true
+
+                    - name: "feat: no default features"
+                      features: "--no-default-features"
+
+                    - name: "feat: all features"
+                      features: "--all-features"
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: hecrj/setup-rust-action@v2
+              with:
+                  rust-version: ${{ matrix.rust || 'stable' }}
+
+            - name: Build
+              run: cargo build --verbose ${{ matrix.features }}
+            - name: Run tests
+              run: cargo test --verbose ${{ matrix.features }} -- --test-threads=1 --skip performance
+
+    fmt:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: hecrj/setup-rust-action@v2
+              with:
+                  rust-version: nightly
+                  components: rustfmt
+
+            - name: rustfmt for lopdf
+              run: cargo fmt --all -- --check
+            - name: rustfmt for pdfutil
+              run: cargo fmt --manifest-path pdfutil/Cargo.toml -- --check
+
+    pdfutil:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: hecrj/setup-rust-action@v2
+
+            - name: Build
+              run: cargo build --verbose --manifest-path pdfutil/Cargo.toml
+
+    clippy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: hecrj/setup-rust-action@v2
+
+            - name: clippy for lopdf (sync examples)
+              run: cargo clippy --all-targets --features serde -- -D warnings
+            - name: clippy for lopdf (all features)
+              run: cargo clippy --all-targets --all-features -- -D warnings
+            - name: clippy for pdfutil
+              run: cargo clippy --manifest-path pdfutil/Cargo.toml --all-targets -- -D warnings
+
+    wasm:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install
+              run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+            - run: cargo test
+            # opt-level=1 keeps the test wasm under the validator's per-function
+            # local limit; unoptimized debug codegen overflows it ("too many
+            # locals: locals exceed maximum").
+            - run: RUSTFLAGS='--cfg getrandom_backend="wasm_js" -C opt-level=1' wasm-pack test --headless --chrome --features wasm_js
+            - run: RUSTFLAGS='--cfg getrandom_backend="wasm_js" -C opt-level=1' wasm-pack test --headless --firefox --features wasm_js
+
+    wasi:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                target: [wasm32-wasip1, wasm32-wasip2]
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: hecrj/setup-rust-action@v2
+              with:
+                  targets: ${{ matrix.target }}
+
+            - name: Build
+              run: cargo build --verbose --target ${{ matrix.target }}

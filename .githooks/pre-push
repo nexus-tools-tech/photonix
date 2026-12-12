@@ -1,0 +1,37 @@
+#!/bin/sh
+# Open-source pre-push guard: ensure version tags match Cargo.toml and no forbidden
+# secrets or proprietary commercial references exist in tracked files.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+input=$(cat)
+VERSION="$(grep '^version' Cargo.toml | head -1 | sed 's/.*"\(.*\)".*/\1/')"
+
+while IFS=' ' read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+  case "$remote_ref" in
+    refs/tags/v*)
+      if [ "$local_sha" != "0000000000000000000000000000000000000000" ]; then
+        tag_name="${remote_ref#refs/tags/}"
+        tag_ver="${tag_name#v}"
+        if [ "$tag_ver" != "$VERSION" ]; then
+          echo "pre-push: tag $tag_name does not match Cargo.toml version $VERSION" >&2
+          exit 1
+        fi
+      fi
+      ;;
+  esac
+done <<EOF
+$input
+EOF
+
+if [ -n "$(git ls-files third-party-code)" ]; then
+  echo "ERROR: third-party-code files must not be tracked in OSS repository!" >&2
+  exit 1
+fi
+PATTERN='execute-api|lambda-url|pbithxqiu7|ofhmsu3r|sentry\.io|ingest\.us\.sentry\.io|nexustools-website-static|s3\.us-east-2\.amazonaws\.com|994899741408|E2Q1NJKAR65EQA|1fced18bd39d|nexustools-sdk|NexusTools-shared|nexustools-commercial|platform_attest|app_attest|nexus_device_attestation|f3e1265c5051b29aaac294bfb2331a04|(TAURI_SIGNING_PRIVATE_KEY|PHOTONIX_UPDATE_SIGNING_KEY|NEXUSTOOLS_CONFIG_KEY)=[A-Za-z0-9+/=_-]{8,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY'
+if git grep -n -E "$PATTERN" -- ':!.github/workflows/*' ':!.githooks/*' ':!scripts/ci-local.ps1' ':!vendor'; then
+  echo "ERROR: Forbidden commercial/internal string detected in OSS repository!" >&2
+  exit 1
+fi

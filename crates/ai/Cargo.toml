@@ -1,0 +1,27 @@
+[package]
+name = "photonix-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+photonix-core.workspace = true
+photonix-net-proxy.workspace = true
+photonix-workspace = { path = "../workspace" }
+photonix-logging = { workspace = true, optional = false }
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream"], default-features = false }
+futures = "0.3"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[features]
+default = ["mock"]
+mock = []
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }

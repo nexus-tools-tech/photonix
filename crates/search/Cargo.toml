@@ -1,0 +1,19 @@
+[package]
+name = "photonix-search"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+photonix-core.workspace = true
+photonix-workspace = { path = "../workspace" }
+photonix-syntax = { path = "../syntax" }
+regex = "1.11"
+thiserror.workspace = true
+ignore = "0.4"
+unicode-segmentation = "1.12"
+memchr = "2.7"
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3.14"

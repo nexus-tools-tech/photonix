@@ -1,0 +1,23 @@
+[package]
+name = "photonix"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "photonix"
+path = "src/main.rs"
+
+[build-dependencies]
+embed-resource = "3.0"
+image = "0.25"
+ico = "0.4"
+
+[dependencies]
+anyhow.workspace = true
+photonix-app.workspace = true
+photonix-i18n.workspace = true
+photonix-logging.workspace = true
+photonix-settings.workspace = true
+photonix-theme.workspace = true
+tracing.workspace = true

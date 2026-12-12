@@ -1,0 +1,39 @@
+[package]
+name = "photonix-image"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = [
+    "png",
+    "jpeg",
+    "gif",
+    "webp",
+    "bmp",
+    "ico",
+    "tiff",
+    "tga",
+    "dds",
+    "hdr",
+    "exr",
+    "qoi",
+    "pnm",
+] }
+memmap2 = "0.9"
+fast_image_resize = "5"
+kamadak-exif = "0.6"
+zune-jpeg = "0.5"
+resvg = "0.45"
+psd = "0.3"
+jxl-oxide = "0.12"
+thiserror.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = "3.14"

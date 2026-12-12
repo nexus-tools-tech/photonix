@@ -1,0 +1,102 @@
+name: Photonix OSS CI
+
+on:
+  push:
+    branches: [main, feat/open-core]
+  pull_request:
+
+jobs:
+  oss-leak-guard:
+    name: Open-Source Leak & License Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Apache-2.0 and TRADEMARKS.md exist
+        run: |
+          test -f LICENSE
+          test -f TRADEMARKS.md
+          grep -q "Apache License" LICENSE
+      - name: Scan for proprietary endpoints, tokens, or SDK references
+        run: |
+          set -e
+          test -z "$(git ls-files third-party-code)"
+          PATTERN='execute-api|lambda-url|pbithxqiu7|ofhmsu3r|sentry\.io|ingest\.us\.sentry\.io|nexustools-website-static|s3\.us-east-2\.amazonaws\.com|994899741408|E2Q1NJKAR65EQA|1fced18bd39d|nexustools-sdk|NexusTools-shared|nexustools-commercial|platform_attest|app_attest|nexus_device_attestation|f3e1265c5051b29aaac294bfb2331a04|(TAURI_SIGNING_PRIVATE_KEY|PHOTONIX_UPDATE_SIGNING_KEY|NEXUSTOOLS_CONFIG_KEY)=["'\'']?[A-Za-z0-9+/=_-]{8,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY'
+          if git grep -n -E "$PATTERN" -- ':!.github/workflows/*' ':!.githooks/*' ':!scripts/ci-local.ps1' ':!vendor'; then
+            echo "ERROR: Forbidden commercial/internal string detected in OSS repository!"
+            exit 1
+          fi
+
+  license-audit:
+    name: Cargo Deny License Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.1"
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses
+
+  rust-check-and-test:
+    name: Build & Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.1"
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Linux build deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev libssl-dev pkg-config xvfb python3
+      - name: Check i18n parity & used keys
+        if: runner.os == 'Linux'
+        run: python3 scripts/collect-used-i18n-keys.py --check
+      - name: Check i18n strings & parity (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/check-i18n-strings.ps1
+      - name: Cargo check (zero secrets)
+        run: cargo check --workspace --all-targets
+      - name: Build update helper binary for portable updater tests
+        run: cargo build -p photonix-update-helper
+      - name: Run unit tests across workspace crates
+        run: cargo test -p photonix-net-proxy -p photonix-host-api -p photonix-ai -p photonix-logging -p photonix-settings -p photonix-update -p photonix-core -p photonix-i18n -p photonix-theme -p photonix-search -p photonix-syntax -p photonix-workspace -p photonix-image -p photonix-lsp -p photonix-plugin-host -p photonix-pdf -p photonix-update-helper
+      - name: Run photonix-app library, integration, and UI smoke tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a cargo test -p photonix-app --lib --bins --test integration --test ui_smoke
+      - name: Run photonix-app library, integration, and UI smoke tests (Windows)
+        if: runner.os == 'Windows'
+        run: cargo test -p photonix-app --lib --bins --test integration --test ui_smoke
+      - name: Build release binary
+        run: cargo build --release -p photonix
+      - name: Scan release binary for commercial leaks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = "target/release/photonix.exe"
+          $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($bin))
+          foreach ($needle in @('sentry.io', 'execute-api', 'lambda-url', 'nexustools-website-static')) {
+            if ($text.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+              throw "Forbidden commercial string '$needle' found in $bin"
+            }
+          }
+          Write-Host "Binary leak scan passed: $bin"
+      - name: Scan release binary for commercial leaks (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          set -e
+          for needle in sentry.io execute-api lambda-url nexustools-website-static; do
+            if grep -a -F -q -i "$needle" target/release/photonix; then
+              echo "::error::Forbidden commercial string '$needle' found in target/release/photonix"
+              exit 1
+            fi
+          done
+          echo "Binary leak scan passed: target/release/photonix"

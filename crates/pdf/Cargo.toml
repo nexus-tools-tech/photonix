@@ -1,0 +1,25 @@
+[package]
+name = "photonix-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+lopdf = { path = "../../vendor/lopdf" }
+hayro = "0.7.1"
+hayro-syntax = "0.7.2"
+kurbo = "0.13"
+skrifa = "0.47"
+image = "0.25"
+swash = "0.2"
+unicode-normalization = "0.1"
+thiserror.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = "3.14"

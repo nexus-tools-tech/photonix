@@ -1,0 +1,65 @@
+[package]
+name = "photonix-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+image = "0.25"
+smallvec = "1.13"
+lru.workspace = true
+anyhow.workspace = true
+arboard = "3.4"
+gpui.workspace = true
+photonix-ai.workspace = true
+photonix-core.workspace = true
+photonix-i18n.workspace = true
+photonix-logging.workspace = true
+photonix-search.workspace = true
+photonix-settings.workspace = true
+photonix-syntax.workspace = true
+photonix-theme.workspace = true
+photonix-pdf = { workspace = true }
+photonix-image = { workspace = true }
+photonix-workspace.workspace = true
+rfd = "0.15"
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+unicode-segmentation = "1.12"
+serde.workspace = true
+serde_json.workspace = true
+time = { version = "0.3", features = ["formatting", "local-offset"] }
+notify.workspace = true
+parking_lot.workspace = true
+arc-swap.workspace = true
+photonix-lsp = { workspace = true, features = ["lsp"] }
+photonix-plugin-host.workspace = true
+photonix-update.workspace = true
+photonix-host-api.workspace = true
+raw-window-handle = "0.6"
+urlencoding = "2.1"
+ropey.workspace = true
+rust-embed = { version = "8", features = ["debug-embed"] }
+uuid.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+tempfile = "3.14"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+photonix-ai = { path = "../ai" }
+photonix-core = { path = "../core" }
+photonix-settings = { path = "../settings" }
+photonix-workspace = { path = "../workspace" }
+photonix-search = { path = "../search" }
+
+[[bench]]
+name = "startup"
+harness = false
+
+[[bench]]
+name = "editor_hotpath"
+harness = false

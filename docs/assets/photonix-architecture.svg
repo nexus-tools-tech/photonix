@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="phx-title phx-desc">
+  <title id="phx-title">Photonix Open-Core B2 Architecture</title>
+  <desc id="phx-desc">Unidirectional dependency inversion: Public Apache-2.0 core exposes HostExtension (default OssHost for local and BYOK AI), while the private commercial edition wraps OfficialHost at build time.</desc>
+  <rect width="720" height="360" rx="16" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="24" y="20" width="672" height="36" rx="10" fill="#18181b" stroke="#3f3f46"/>
+  <text x="360" y="43" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#34d399">Photonix Open-Core Boundary — Apache-2.0 Core + HostExtension</text>
+  <g font-family="system-ui,-apple-system,sans-serif">
+    <rect x="24" y="76" width="212" height="196" rx="12" fill="#18181b" stroke="#27272a"/>
+    <text x="130" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">OSS Core (Apache-2.0)</text>
+    <text x="130" y="128" text-anchor="middle" font-size="11" fill="#a1a1aa">crates/core (250MB+ Buffer)</text>
+    <text x="130" y="150" text-anchor="middle" font-size="11" fill="#a1a1aa">crates/app (GPUI Workbench)</text>
+    <text x="130" y="172" text-anchor="middle" font-size="11" fill="#a1a1aa">crates/ai (BYOK &amp; Ollama)</text>
+    <text x="130" y="194" text-anchor="middle" font-size="11" fill="#a1a1aa">crates/net-proxy (System Proxy)</text>
+    <text x="130" y="220" text-anchor="middle" font-size="11" fill="#a1a1aa">PDF / HTML Local Export</text>
+    <text x="130" y="252" text-anchor="middle" font-size="10" font-weight="600" fill="#34d399">Zero Telemetry / Zero Keys</text>
+
+    <path d="M240 174 H260" stroke="#52525b" stroke-width="2" marker-end="url(#arrDark)"/>
+
+    <rect x="264" y="76" width="192" height="196" rx="12" fill="#064e3b" stroke="#059669"/>
+    <text x="360" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Abstract Contract</text>
+    <text x="360" y="128" text-anchor="middle" font-size="11" fill="#d1fae5">crates/host-api</text>
+    <text x="360" y="154" text-anchor="middle" font-size="11" fill="#d1fae5">trait HostExtension</text>
+    <text x="360" y="178" text-anchor="middle" font-size="11" fill="#d1fae5">Default: OssHost (No-op)</text>
+    <text x="360" y="202" text-anchor="middle" font-size="11" fill="#d1fae5">trait CustomLlmBackend</text>
+    <text x="360" y="252" text-anchor="middle" font-size="10" font-weight="600" fill="#a7f3d0">100% Local Features Unlocked</text>
+
+    <path d="M480 174 H460" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+    <rect x="484" y="76" width="212" height="196" rx="12" fill="#172554" stroke="#2563eb"/>
+    <text x="590" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Official Commercial Shell</text>
+    <text x="590" y="128" text-anchor="middle" font-size="11" fill="#bfdbfe">Commercial edition (Private)</text>
+    <text x="590" y="150" text-anchor="middle" font-size="11" fill="#bfdbfe">photonix-official Binary</text>
+    <text x="590" y="172" text-anchor="middle" font-size="11" fill="#bfdbfe">Managed Cloud AI &amp; SSO</text>
+    <text x="590" y="194" text-anchor="middle" font-size="11" fill="#bfdbfe">Ed25519 Signed Auto-Update</text>
+    <text x="590" y="216" text-anchor="middle" font-size="11" fill="#bfdbfe">Authenticode + MSIX + WinGet</text>
+    <text x="590" y="252" text-anchor="middle" font-size="10" font-weight="600" fill="#93c5fd">Depends on Pinned OSS Tag</text>
+  </g>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#a1a1aa">Unidirectional Dependency Inversion — Community PRs &amp; Self-Builds Require Zero Private Secrets</text>
+  <defs>
+    <marker id="arrDark" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#a1a1aa"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+</svg>

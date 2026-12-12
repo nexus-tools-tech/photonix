@@ -1,0 +1,21 @@
+[package]
+name = "photonix-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+encoding_rs = "0.8"
+lru.workspace = true
+ropey.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.6"
+
+[[bench]]
+name = "buffer_bench"
+harness = false

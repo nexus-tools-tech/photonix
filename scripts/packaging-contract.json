@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "rustVersion": "1.97.1",
+  "githubWindowsRunner": "windows-2022",
+  "nsisChocolateyVersion": "3.10.0",
+  "nsisMajor": "3\\.(10|11)",
+  "msixIdentityName": "NexusTools.Photonix",
+  "msixPublisher": "CN=Photonix",
+  "msixPublisherDisplayName": "NexusTools"
+}

@@ -1,0 +1,10 @@
+[package]
+name = "photonix-host-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "UI-free extension contract for Photonix host integrations (OSS default vs official commercial overlay)"
+
+[dependencies]
+photonix-ai = { path = "../ai" }
+photonix-settings = { path = "../settings" }

@@ -1,0 +1,14 @@
+id = "hello-command"
+name = "Hello Command"
+version = "0.1.0"
+description = "Example WASM plugin that registers host commands"
+wasm = "hello.wasm"
+permissions = ["command:invoke"]
+
+[[commands]]
+id = "hello.say"
+title = "plugin.hello.say"
+
+[[commands]]
+id = "hello.format_json"
+title = "plugin.hello.format_json"

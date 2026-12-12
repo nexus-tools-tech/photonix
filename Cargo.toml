@@ -1,0 +1,156 @@
+[workspace]
+resolver = "2"
+exclude = ["third-party-code"]
+members = [
+    "crates/photonix",
+    "crates/logging",
+    "crates/i18n",
+    "crates/theme",
+    "crates/core",
+    "crates/settings",
+    "crates/workspace",
+    "crates/search",
+    "crates/syntax",
+    "crates/ai",
+    "crates/lsp",
+    "crates/app",
+    "crates/plugin-host",
+    "crates/update",
+    "crates/update-helper",
+    "crates/net-proxy",
+    "crates/host-api",
+    "crates/explorer_command_injector",
+    "crates/pdf",
+    "crates/image",
+]
+# Dependency rule: only `app` and `photonix` may depend on `gpui`.
+# core / logging / i18n / theme / syntax / ai / pdf / image must stay UI-free.
+
+[workspace.package]
+version = "0.1.12"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Photonix Contributors"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+ropey = "1.6"
+uuid = { version = "1.11", features = ["v4"] }
+gpui = "0.2.2"
+tree-sitter = "0.25"
+tree-sitter-md = "0.5.3"
+async-trait = "0.1"
+tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "sync", "time"] }
+dirs = "6.0"
+once_cell = "1.20"
+parking_lot = "0.12"
+arc-swap = "1.7"
+lru = "0.12"
+sentry = { version = "0.49", default-features = false, features = ["backtrace", "contexts", "panic", "transport", "debug-images"] }
+sentry-tracing = "0.49"
+
+photonix-logging = { path = "crates/logging" }
+photonix-i18n = { path = "crates/i18n" }
+photonix-theme = { path = "crates/theme" }
+photonix-core = { path = "crates/core" }
+photonix-settings = { path = "crates/settings" }
+photonix-workspace = { path = "crates/workspace" }
+photonix-search = { path = "crates/search" }
+photonix-syntax = { path = "crates/syntax" }
+photonix-ai = { path = "crates/ai" }
+photonix-app = { path = "crates/app" }
+photonix-lsp = { path = "crates/lsp" }
+notify = "7.0"
+photonix-plugin-host = { path = "crates/plugin-host" }
+photonix-update = { path = "crates/update" }
+photonix-net-proxy = { path = "crates/net-proxy" }
+photonix-host-api = { path = "crates/host-api" }
+photonix-pdf = { path = "crates/pdf" }
+photonix-image = { path = "crates/image" }
+semver = "1.0"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0
+
+[profile.dev.package.gpui]
+opt-level = 2
+
+[profile.dev.package.vello_cpu]
+opt-level = 3
+
+[profile.dev.package.vello_common]
+opt-level = 3
+
+[profile.dev.package.hayro]
+opt-level = 3
+
+[profile.dev.package.hayro-interpret]
+opt-level = 3
+
+[profile.dev.package.hayro-syntax]
+opt-level = 3
+
+[profile.dev.package.photonix-pdf]
+opt-level = 3
+
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.dev.package.photonix-image]
+opt-level = 3
+
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.zune-core]
+opt-level = 3
+
+[profile.dev.package.fast_image_resize]
+opt-level = 3
+
+[profile.dev.package.resvg]
+opt-level = 3
+
+[profile.dev.package.tiny-skia]
+opt-level = 3
+
+[profile.dev.package.psd]
+opt-level = 3
+
+[profile.dev.package.jxl-oxide]
+opt-level = 3
+
+[profile.dev.package.pic-scale]
+opt-level = 3
+
+[profile.dev.package.lopdf]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = false
+debug = 1
+
+[patch.crates-io]
+gpui = { path = "vendor/gpui" }
+stacksafe-macro = { path = "vendor/stacksafe-macro" }
+hayro-interpret = { path = "vendor/hayro-interpret" }
+hayro = { path = "vendor/hayro" }
+hayro-syntax = { path = "vendor/hayro-syntax" }
+hayro-cmap = { path = "vendor/hayro-cmap" }
+hayro-postscript = { path = "vendor/hayro-postscript" }
+hayro-jbig2 = { path = "vendor/hayro-jbig2" }
+vello_common = { path = "vendor/vello_common" }
+vello_cpu = { path = "vendor/vello_cpu" }

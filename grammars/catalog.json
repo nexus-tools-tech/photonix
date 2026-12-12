@@ -1,0 +1,72 @@
+[
+  {
+    "id": "markdown-extra",
+    "name": "Markdown Extra",
+    "version": "0.1.0",
+    "description": "Extended Markdown highlighting queries",
+    "language": "markdown"
+  },
+  {
+    "id": "toml",
+    "name": "TOML",
+    "version": "0.1.0",
+    "description": "TOML configuration syntax pack",
+    "language": "toml"
+  },
+  {
+    "id": "yaml",
+    "name": "YAML",
+    "version": "0.1.0",
+    "description": "YAML syntax pack",
+    "language": "yaml"
+  },
+  {
+    "id": "json",
+    "name": "JSON",
+    "version": "0.1.0",
+    "description": "JSON syntax pack",
+    "language": "json"
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "version": "0.1.0",
+    "description": "Go syntax pack",
+    "language": "go"
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "version": "0.1.0",
+    "description": "HTML syntax pack",
+    "language": "html"
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "version": "0.1.0",
+    "description": "CSS syntax pack",
+    "language": "css"
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "version": "0.1.0",
+    "description": "Shell script syntax pack",
+    "language": "shell"
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "version": "0.1.0",
+    "description": "SQL syntax pack",
+    "language": "sql"
+  },
+  {
+    "id": "srt",
+    "name": "Subtitles",
+    "version": "0.1.0",
+    "description": "SRT/VTT subtitle syntax pack",
+    "language": "srt"
+  }
+]

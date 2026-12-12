@@ -1,0 +1,88 @@
+name: Photonix Release & Dispatch
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  oss-leak-guard:
+    name: Open-Source Leak & License Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Apache-2.0, TRADEMARKS.md, and zero leaks
+        run: |
+          set -e
+          test -f LICENSE
+          test -f TRADEMARKS.md
+          grep -q "Apache License" LICENSE
+          test -z "$(git ls-files third-party-code)"
+          PATTERN='execute-api|lambda-url|pbithxqiu7|ofhmsu3r|sentry\.io|ingest\.us\.sentry\.io|nexustools-website-static|s3\.us-east-2\.amazonaws\.com|994899741408|E2Q1NJKAR65EQA|1fced18bd39d|nexustools-sdk|NexusTools-shared|nexustools-commercial|platform_attest|app_attest|nexus_device_attestation|f3e1265c5051b29aaac294bfb2331a04|(TAURI_SIGNING_PRIVATE_KEY|PHOTONIX_UPDATE_SIGNING_KEY|NEXUSTOOLS_CONFIG_KEY)=["'\'']?[A-Za-z0-9+/=_-]{8,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY'
+          if git grep -n -E "$PATTERN" -- ':!.github/workflows/*' ':!.githooks/*' ':!scripts/ci-local.ps1' ':!vendor'; then
+            echo "ERROR: Forbidden commercial/internal string detected in OSS release tag!"
+            exit 1
+          fi
+
+  publish-oss-release:
+    name: Build & Publish OSS Release (${{ matrix.os }})
+    needs: oss-leak-guard
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-x64
+            bin: photonix.exe
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.1"
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release binary
+        run: cargo build --release -p photonix
+      - name: Scan release binary for commercial leaks
+        shell: pwsh
+        run: |
+          $bin = "target/release/photonix.exe"
+          $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($bin))
+          foreach ($needle in @('sentry.io', 'execute-api', 'lambda-url', 'nexustools-website-static')) {
+            if ($text.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+              throw "Forbidden commercial string '$needle' found in $bin"
+            }
+          }
+          Write-Host "Binary leak scan passed: $bin"
+      - name: Package portable archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path target/release/photonix.exe,LICENSE,TRADEMARKS.md,README.md -DestinationPath "dist/photonix-oss-${{ github.ref_name }}-${{ matrix.target }}.zip" -Force
+      - name: Upload OSS GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/photonix-oss-${{ github.ref_name }}-${{ matrix.target }}.zip
+          generate_release_notes: true
+
+  dispatch-official-release:
+    name: Dispatch Commercial Official Release
+    needs: publish-oss-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger nexustools-commercial build
+        env:
+          GH_TOKEN: ${{ secrets.NEXUSTOOLS_GH_TOKEN }}
+          OSS_REF: ${{ github.ref_name }}
+          OSS_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "NEXUSTOOLS_GH_TOKEN not configured; skipping commercial dispatch."
+            exit 0
+          fi
+          gh api repos/nexustools-tech/nexustools-commercial/dispatches \
+            -f event_type=release-photonix \
+            -F "client_payload[oss_ref]=$OSS_REF" \
+            -F "client_payload[oss_sha]=$OSS_SHA"

@@ -1,0 +1,24 @@
+[package]
+name = "stacksafe-macro"
+version = "0.1.4"
+edition = "2021"
+rust-version = "1.80.0"
+description = "Photonix patch: proc-macro-error3 instead of unmaintained proc-macro-error2"
+license = "Apache-2.0"
+
+[lib]
+name = "stacksafe_macro"
+path = "src/lib.rs"
+proc-macro = true
+
+[dependencies.proc-macro-error3]
+version = "3"
+default-features = false
+features = ["syn2-error"]
+
+[dependencies.quote]
+version = "1"
+
+[dependencies.syn]
+version = "2"
+features = ["full"]
