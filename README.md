@@ -48,7 +48,7 @@ Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium
 | Core editor, 250MB+ engine, LSP, plugins | Included (100% unlocked) | Included (100% unlocked) |
 | PDF & HTML local export | Included (100% unlocked) | Included (100% unlocked) |
 | Local Ollama & BYOK API keys (`DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) | Included | Included |
-| Zero-config NexusTools Cloud AI Credits & SSO | — | Optional Managed Cloud ([Free Daily Quota](https://nexustools.tech/free-deepseek-tokens?utm_source=github&utm_medium=readme&utm_campaign=photonix)) |
+| Zero-config NexusTools Cloud AI Credits & SSO | — | Optional Managed Cloud ([Free Daily Quota](https://nexustools.tech/free-deepseek-tokens/?utm_source=github&utm_medium=readme&utm_campaign=photonix)) |
 | Code-signed installers, MSIX, and auto-updater | DIY / Community | Official Signed Releases |
 
 ### Route A: Official Signed Installer (Recommended)
@@ -115,3 +115,10 @@ Logs are stored locally at `%LOCALAPPDATA%\Photonix\logs\photonix.log` (crash te
 
 - Licensed under the **[Apache License 2.0](LICENSE)**.
 - The **Photonix** and **NexusTools** names and logos are protected under **[TRADEMARKS.md](TRADEMARKS.md)**.
+## Engineering evidence & deep links
+
+- Performance benchmarks (12ms / 250MB methodology): https://nexustools.tech/benchmarks/
+- Guide: opening a 250MB log on Windows without crashing: https://nexustools.tech/guides/open-250mb-log-windows/
+- Browser log viewer (64KB chunked, zero upload): https://nexustools.tech/free-tools/log-viewer/
+- Offline OCR in the browser (Ctrl+V, zero upload): https://nexustools.tech/free-tools/image-to-text-ocr/
+- Official signed builds: https://nexustools.tech/apps/photonix/ · https://nexustools.tech/apps/nexusnote/
