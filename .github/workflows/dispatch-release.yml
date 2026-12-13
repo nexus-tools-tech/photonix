@@ -82,7 +82,7 @@ jobs:
             echo "NEXUSTOOLS_GH_TOKEN not configured; skipping commercial dispatch."
             exit 0
           fi
-          gh api repos/nexustools-tech/nexustools-commercial/dispatches \
+          gh api repos/nexus-tools-tech/nexustools-commercial/dispatches \
             -f event_type=release-photonix \
             -F "client_payload[oss_ref]=$OSS_REF" \
             -F "client_payload[oss_sha]=$OSS_SHA"

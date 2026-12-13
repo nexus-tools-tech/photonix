@@ -141,8 +141,8 @@ Section "Photonix" SecMain
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "Publisher" "NexusTools"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "UninstallString" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "URLInfoAbout" "https://github.com/nexustools-tech/photonix"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "HelpLink" "https://github.com/nexustools-tech/photonix"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "URLInfoAbout" "https://github.com/nexus-tools-tech/photonix"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "HelpLink" "https://github.com/nexus-tools-tech/photonix"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "NoModify" 1
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Photonix" "NoRepair" 1
 

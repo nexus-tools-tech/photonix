@@ -192,7 +192,7 @@ mod tests {
                 os: std::env::consts::OS.into(),
                 arch: std::env::consts::ARCH.into(),
                 kind: "portable-zip".into(),
-                url: "https://github.com/nexustools-tech/photonix/releases/download/v0.2.0/p.zip"
+                url: "https://github.com/nexus-tools-tech/photonix/releases/download/v0.2.0/p.zip"
                     .into(),
                 sha256: "abc".into(),
                 size: None,

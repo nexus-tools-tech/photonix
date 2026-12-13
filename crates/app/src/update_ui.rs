@@ -160,7 +160,7 @@ impl RootView {
                 message: t("update.oss.message"),
                 hint: None,
                 action: UpdatePromptAction::External {
-                    url: "https://github.com/nexustools-tech/photonix/releases".to_string(),
+                    url: "https://github.com/nexus-tools-tech/photonix/releases".to_string(),
                 },
             });
             cx.notify();

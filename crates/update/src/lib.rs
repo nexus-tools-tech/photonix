@@ -85,7 +85,7 @@ pub fn default_manifest_url() -> String {
     if let Some(base) = option_env!("PHOTONIX_RELEASE_BASE").filter(|s| !s.trim().is_empty()) {
         return normalize_release_base(base.trim_end_matches('/'));
     }
-    "https://github.com/nexustools-tech/photonix/releases/latest/download/latest.json".to_string()
+    "https://github.com/nexus-tools-tech/photonix/releases/latest/download/latest.json".to_string()
 }
 
 pub fn manifest_url_for_channel(channel: &str) -> String {
@@ -265,7 +265,7 @@ pub async fn run_update_cycle_for_channel(
     }
 
     if !is_auto_update_configured() {
-        let releases_url = "https://github.com/nexustools-tech/photonix/releases".to_string();
+        let releases_url = "https://github.com/nexus-tools-tech/photonix/releases".to_string();
         return UpdateOutcome {
             status: if check_type.is_manual() {
                 UpdateStatus::ExternalAvailable {
@@ -587,11 +587,11 @@ mod tests {
         std::env::remove_var("NEXUSTOOLS_API_URL");
         assert_eq!(
             manifest_url_for_channel("beta"),
-            "https://github.com/nexustools-tech/photonix/releases/latest/download/latest-beta.json"
+            "https://github.com/nexus-tools-tech/photonix/releases/latest/download/latest-beta.json"
         );
         assert_eq!(
             manifest_url_for_channel("stable"),
-            "https://github.com/nexustools-tech/photonix/releases/latest/download/latest.json"
+            "https://github.com/nexus-tools-tech/photonix/releases/latest/download/latest.json"
         );
     }
 

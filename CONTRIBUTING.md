@@ -1,6 +1,6 @@
 # Contributing to Photonix
 
-Welcome! **Photonix** is an open-source, AI-native lightweight text editor part of the **[NexusTools](https://nexustools.tech)** developer tools family (`github.com/nexustools-tech`).
+Welcome! **Photonix** is an open-source, AI-native lightweight text editor part of the **[NexusTools](https://nexustools.tech)** developer tools family (`github.com/nexus-tools-tech`).
 
 ## Development Setup
 

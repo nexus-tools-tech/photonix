@@ -57,7 +57,7 @@ pub trait HostExtension: Send + Sync + 'static {
 
     /// Optional custom URL to open for "Website" / Help links.
     fn website_url(&self) -> &'static str {
-        "https://github.com/nexustools-tech/photonix"
+        "https://github.com/nexus-tools-tech/photonix"
     }
 
     /// Called once on background thread after app startup.

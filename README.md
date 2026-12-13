@@ -4,12 +4,12 @@
 
 **AI-native, GPU-accelerated lightweight text & Markdown editor built with Rust and GPUI.**
 
-Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=photonix)** open developer toolkit · **[GitHub Organization](https://github.com/nexustools-tech)**
+Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=photonix)** open developer toolkit · **[GitHub Organization](https://github.com/nexus-tools-tech)**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.97.1-orange.svg)](rust-toolchain.toml)
-[![GitHub Release](https://img.shields.io/github/v/release/nexustools-tech/photonix)](https://github.com/nexustools-tech/photonix/releases)
-[![Downloads](https://img.shields.io/github/downloads/nexustools-tech/photonix/total)](https://github.com/nexustools-tech/photonix/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/nexus-tools-tech/photonix)](https://github.com/nexus-tools-tech/photonix/releases)
+[![Downloads](https://img.shields.io/github/downloads/nexus-tools-tech/photonix/total)](https://github.com/nexus-tools-tech/photonix/releases)
 [![Installers](https://img.shields.io/badge/Download-Signed%20Installers-emerald)](https://nexustools.tech/apps/photonix/?utm_source=github&utm_medium=readme_badge&utm_campaign=photonix)
 
 </div>
@@ -92,8 +92,8 @@ $env:DEEPSEEK_API_KEY = "sk-..."
 
 | Tool | Description | Stack | Repository |
 |---|---|---|---|
-| **Photonix** | Ultra-fast 250MB+ large-file AI text, Markdown & code editor | Rust + GPUI | [nexustools-tech/photonix](https://github.com/nexustools-tech/photonix) |
-| **NexusNote** | Local-first, AI-native Markdown & PDF workbench | Tauri v2 + Rust + Svelte 5 | [nexustools-tech/nexusnote](https://github.com/nexustools-tech/nexusnote) |
+| **Photonix** | Ultra-fast 250MB+ large-file AI text, Markdown & code editor | Rust + GPUI | [nexus-tools-tech/photonix](https://github.com/nexus-tools-tech/photonix) |
+| **NexusNote** | Local-first, AI-native Markdown & PDF workbench | Tauri v2 + Rust + Svelte 5 | [nexus-tools-tech/nexusnote](https://github.com/nexus-tools-tech/nexusnote) |
 
 Explore all apps & prebuilt signed installers at **[nexustools.tech](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=photonix)**.
 

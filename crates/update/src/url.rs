@@ -144,7 +144,7 @@ mod tests {
     #[test]
     fn allows_github_releases_host() {
         assert!(validate_update_url(
-            "https://github.com/nexustools-tech/photonix/releases/latest/download/latest.json",
+            "https://github.com/nexus-tools-tech/photonix/releases/latest/download/latest.json",
             "manifest"
         )
         .is_ok());
