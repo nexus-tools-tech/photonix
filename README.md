@@ -4,7 +4,7 @@
 
 **AI-native, GPU-accelerated lightweight text & Markdown editor built with Rust and GPUI.**
 
-Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=photonix)** open developer toolkit · **[GitHub Organization](https://github.com/nexus-tools-tech)**
+Part of the **[NexusTools](https://nexustools.tech/?utm_source=github&utm_medium=readme&utm_campaign=photonix)** open developer toolkit · **[GitHub (@nexus-tools-tech)](https://github.com/nexus-tools-tech)**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.97.1-orange.svg)](rust-toolchain.toml)
